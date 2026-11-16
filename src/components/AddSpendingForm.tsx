@@ -2,10 +2,10 @@
 import type {Category} from '@/generated/prisma/client';
 
 import {createSpending} from '@/lib/actions';
-import {Button} from '@/components/ui/button';
 import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
 import DatePicker from '@/components/DatePicker';
+import SubmitButton from '@/components/SubmitButton';
 import {toast} from 'sonner';
 
 interface Props {
@@ -55,9 +55,7 @@ export default function AddSpendingForm({categories}: Props) {
                 </Label>
                 <Input id="description" name="description" placeholder="What was it for?" />
             </div>
-            <Button type="submit" className="w-full">
-                Add spending
-            </Button>
+            <SubmitButton />
         </form>
     );
 }
