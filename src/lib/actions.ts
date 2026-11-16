@@ -5,7 +5,7 @@ import {auth} from '@/auth';
 import {revalidatePath} from 'next/cache';
 import {redirect} from 'next/navigation';
 import {requireHouseholdMember} from '@/lib/household';
-import {createSpendingValidation, updateSpendingValidation} from '@/lib/validations';
+import {createSpendingValidation, updateSpendingValidation, createCategoryValidation, updateCategoryValidation} from '@/lib/validations';
 
 export async function createHousehold(formData: FormData) {
     const DEFAULT_CATEGORIES = ['Groceries', 'Household Supplies', 'Bills', 'Clothes', 'Presents', 'Entertainment', 'Other'];
@@ -54,8 +54,14 @@ export async function createHousehold(formData: FormData) {
 
 export async function createCategory(formData: FormData) {
     try {
-        const name = formData.get('name') as string;
-        if (!name?.trim()) throw new Error('Name required');
+        const data = {
+            name:formData.get('name')
+        };
+        const result = createCategoryValidation.safeParse(data)
+        if(!result.success){
+            return { error: result.error.issues[0].message  } 
+        }
+        const { name } = result.data;
 
         const { householdId } = await requireHouseholdMember();
 
@@ -72,11 +78,15 @@ export async function createCategory(formData: FormData) {
 
 export async function updateCategory(formData: FormData) {
     try {
-        const categoryId = Number(formData.get('categoryId'));
-        const name = formData.get('name') as string;
-        if (!name?.trim()) throw new Error('Name required');
-        if (!categoryId || isNaN(categoryId)) throw new Error('Category required');
-
+        const data = {
+            name: formData.get('name'),
+            categoryId: formData.get('categoryId')
+        };
+        const result = updateCategoryValidation.safeParse(data)
+        if(!result.success){
+            return { error: result.error.issues[0].message  } 
+        }
+        const { name, categoryId } = result.data;
         const { householdId } = await requireHouseholdMember();
 
         const category = await prisma.category.findUnique({where: {id: categoryId}});

@@ -19,9 +19,13 @@ export default function CategoryItem({category}: Props) {
                 <form
                     action={async (formData) => {
                         try {
-                            await updateCategory(formData);
-                            toast.success('Category updated');
-                            setEditing(false);
+                            const result = await updateCategory(formData);
+                            if (result?.error) {
+                                toast.error(result.error);
+                            } else {
+                                toast.success('Category updated');
+                                setEditing(false);
+                            }
                         } catch {
                             toast.error('Failed to update category');
                         }
@@ -32,10 +36,14 @@ export default function CategoryItem({category}: Props) {
                     <Button type="submit" size="sm" className="h-7 rounded-full">
                         Update
                     </Button>
-                    <Button type="button" size="sm" variant="outline" onClick={() => {
-                        setEditing(false);
-                        toast.warning('Category Update Cancelled');
-                    }}>
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                            setEditing(false);
+                            toast.warning('Category Update Cancelled');
+                        }}>
                         Cancel
                     </Button>
                 </form>

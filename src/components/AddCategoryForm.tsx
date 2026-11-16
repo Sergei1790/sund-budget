@@ -9,8 +9,12 @@ export default function AddCategoryForm() {
         <form 
             action={async (formData) => {
                 try {
-                    await createCategory(formData);
-                    toast.success('Category added');
+                    const result = await createCategory(formData);
+                    if(result?.error){
+                        toast.error(result.error)
+                    } else{
+                        toast.success('Category added');
+                    }
                 } catch {
                     toast.error('Failed to add category');
                 }
