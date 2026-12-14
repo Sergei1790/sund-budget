@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Outfit, Fira_Code } from "next/font/google";
 import "./globals.css";
 import { auth } from '@/auth';
 import { signOut } from '@/auth';
@@ -8,14 +8,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Toaster } from "sonner";
 import {getHousehold} from '@/lib/household';
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  weight: ["400", "500", "600", "700"],
+const firaCode = Fira_Code({
+  variable: "--font-fira-code",
   subsets: ["latin"],
 });
 
@@ -32,7 +31,7 @@ export default async function RootLayout({
     const session = await auth();
     const household = await getHousehold();
   return (
-    <html lang="en" className={`${dmSans.variable} ${plexMono.variable} h-full antialiased dark`}>
+    <html lang="en" className={`${outfit.variable} ${firaCode.variable} h-full antialiased dark`}>
       <body className="min-h-full flex flex-col">
         <header className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-border">
           <Link href="/"><h1 className="text-xl sm:text-2xl font-bold">Sund Budget</h1></Link>

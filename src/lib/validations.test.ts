@@ -1,6 +1,6 @@
 import {describe, it, expect} from 'vitest';
 import {createSpendingValidation, updateSpendingValidation} from './validations';
-import type {Spending} from '@/generated/prisma/client';
+
 const validInput = {
     amount: '25.50',
     description: 'Milk and bread',
