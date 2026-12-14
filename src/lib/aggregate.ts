@@ -27,3 +27,18 @@ export function aggregateByMonth(spendings: (Spending & {category: Category})[])
     }));
     return months;
 }
+export function groupByCategory(spendings: (Spending & {category: Category})[]) {
+    const byName = new Map<string, (Spending & {category: Category})[]>();
+    for (const s of spendings) {
+        const nameKey = s.category.name;
+        const current = byName.get(nameKey) ?? []; 
+        current.push(s); 
+        byName.set(nameKey, current); 
+    }
+    const names = Array.from(byName, ([name, items]) => ({
+        name,
+        items,
+        total: items.reduce((acc, s) => acc + Number(s.amount), 0),
+    }));
+    return names;
+}

@@ -6,6 +6,7 @@ import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
 import DatePicker from '@/components/DatePicker';
 import SubmitButton from '@/components/SubmitButton';
+import { useState } from 'react';
 import {toast} from 'sonner';
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export default function AddSpendingForm({categories}: Props) {
+    const [datePickerKey, setDatePickerKey] = useState(0);
     return (
         <form
             action={async (formData) => {
@@ -22,6 +24,7 @@ export default function AddSpendingForm({categories}: Props) {
                         toast.error(result.error)
                     } else{
                         toast.success('Spending added');
+                        setDatePickerKey((prev)=>prev + 1)
                     }
 
                 } catch {
@@ -36,7 +39,7 @@ export default function AddSpendingForm({categories}: Props) {
                 </div>
                 <div className="space-y-1.5">
                     <Label htmlFor="date">Date</Label>
-                    <DatePicker name="date" />
+                    <DatePicker key={datePickerKey} name="date" />
                 </div>
             </div>
             <div className="space-y-1.5">
@@ -55,7 +58,7 @@ export default function AddSpendingForm({categories}: Props) {
                 </Label>
                 <Input id="description" name="description" placeholder="What was it for?" />
             </div>
-            <SubmitButton />
+            <SubmitButton className="w-full" pendingValue='Adding...'>Add spending</SubmitButton>
         </form>
     );
 }
